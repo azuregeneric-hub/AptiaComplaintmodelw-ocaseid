@@ -227,21 +227,21 @@ if uploaded_file is not None:
     # Drop columns as per trained model pipeline
     columns_to_drop =  [
     'Assigned To',
-    
+
     'Current Activity Reason',
     'Action Post Pend',
     'Pend SLA Clock On',
-    'Case ID',
+
     'GOC',
     'Location',
     'Process Category',
     'Pend Case',
     'Closed Date',
-    'Event Date', 
+    'Event Date',
     'Process SLA Date',
     'Current Activity Start Date',
     'Date Due To Unpend',
-    'Process Target Date', 
+    'Process Target Date',
     'Last UnPend Date',
     'Current Activity SLA',
     'Failed Activity SLA',
@@ -257,7 +257,7 @@ if uploaded_file is not None:
     user_df.drop(columns=columns_to_drop, errors='ignore', inplace=True)
 
     # Select model features (match your training features exactly)
-    model_features = ['Region', 'Team', 'Processing Team', 'Case Id', 'Scheme',
+    model_features =['Region', 'Team', 'Processing Team', 'Case Id', 'Scheme',
        'Unique Identifier (NINO Encrypted)', 'Process Type', 'Start Date',
        'Failed Process Target', 'Fee Count', 'Current Activity',
        'Current Activity User', 'Mercer Days', 'Days To Target',
@@ -271,7 +271,7 @@ if uploaded_file is not None:
     X_user = user_df[model_features].copy()
 
     # Crucial fix: drop columns not handled by model (ID and datetime)
-    X_user = X_user.drop(columns=['is_complaint','Unique Identifier (NINO Encrypted)', 'Start Date'], errors='ignore')
+    X_user = X_user.drop(columns=['is_complaint','Unique Identifier (NINO Encrypted)', 'Start Date','Case Id'], errors='ignore')
 
     # Label encoding
     for col, le in le_dict.items():
@@ -287,7 +287,7 @@ if uploaded_file is not None:
 
     # Predict with your model
     preds_proba = model.predict_proba(X_user)[:, 1]
-    optimal_threshold = 0.83
+    optimal_threshold = 0.89
 
     preds_label = (preds_proba > optimal_threshold).astype(int)
 
